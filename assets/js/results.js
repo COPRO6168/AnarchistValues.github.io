@@ -32,7 +32,7 @@ function setLabel(val, labels) {
   else if (val < 55) return labels.balanced;
   else if (val < 70) return labels.slightlyHigh;
   else if (val < 85) return labels.moderatelyHigh;
-  else               return labels.veryHigh;
+  else return labels.veryHigh;
 }
 
 platform = getQueryVariable("unit");
@@ -147,6 +147,50 @@ function getKeyValue(candidates, group) {
   return bestCandidate || "Not configured";
 }
 
+function wrapKeyValues(context, values, maxWidth) {
+  const lines = [];
+  let currentLine = "";
+
+  function addWord(word) {
+    if (currentLine && context.measureText(`${currentLine} ${word}`).width > maxWidth) {
+      lines.push(currentLine);
+      currentLine = "";
+    }
+
+    while (context.measureText(word).width > maxWidth) {
+      let splitAt = word.length;
+      while (splitAt > 1 && context.measureText(word.slice(0, splitAt)).width > maxWidth) {
+        splitAt--;
+      }
+      lines.push(word.slice(0, splitAt));
+      word = word.slice(splitAt);
+    }
+
+    currentLine = currentLine ? `${currentLine} ${word}` : word;
+  }
+
+  for (const value of values) {
+    const label = String(value).trim();
+    if (!label) continue;
+
+    const candidate = currentLine ? `${currentLine} - ${label}` : label;
+    if (currentLine && context.measureText(candidate).width > maxWidth) {
+      lines.push(`${currentLine} -`);
+      currentLine = "";
+    } else if (currentLine) {
+      currentLine = candidate;
+      continue;
+    }
+
+    for (const word of label.split(/\s+/)) {
+      addWord(word);
+    }
+  }
+
+  if (currentLine) lines.push(currentLine);
+  return lines;
+}
+
 function createImage(src, x, y, w, h) {
   img = new Image();
   img.src = src;
@@ -171,78 +215,80 @@ window.onload = function () {
             }),
       ),
     ),
-  ]).then(([axisLabels, keyValueCandidates, axes]) => {
-    if (!Array.isArray(keyValueCandidates)) {
-      throw new Error("Key value data must be a JSON array.");
-    }
+  ])
+    .then(([axisLabels, keyValueCandidates, axes]) => {
+      if (!Array.isArray(keyValueCandidates)) {
+        throw new Error("Key value data must be a JSON array.");
+      }
 
-    document.getElementById("unity-label").innerHTML = setLabel(platform, axisLabels.unity);
-    document.getElementById("specificity-label").innerHTML = setLabel(dualism, axisLabels.specificity);
-    document.getElementById("federalism-label").innerHTML = setLabel(coordination, axisLabels.federalism);
-    document.getElementById("philosophy-label").innerHTML = setLabel(materialism, axisLabels.philosophy);
-    document.getElementById("methodology-label").innerHTML = setLabel(dialectic, axisLabels.methodology);
-    document.getElementById("subject-label").innerHTML = setLabel(class_, axisLabels.subject);
-    document.getElementById("radicalness-label").innerHTML = setLabel(revolution, axisLabels.radicalness);
-    document.getElementById("militancy-label").innerHTML = setLabel(violence, axisLabels.militancy);
-    document.getElementById("focus-label").innerHTML = setLabel(activism, axisLabels.focus);
-    document.getElementById("genders-label").innerHTML = setLabel(abolition, axisLabels.genders);
-    document.getElementById("progress-label").innerHTML = setLabel(technology, axisLabels.progress);
-    document.getElementById("structure-label").innerHTML = setLabel(central, axisLabels.structure);
+      document.getElementById("unity-label").innerHTML = setLabel(platform, axisLabels.unity);
+      document.getElementById("specificity-label").innerHTML = setLabel(dualism, axisLabels.specificity);
+      document.getElementById("federalism-label").innerHTML = setLabel(coordination, axisLabels.federalism);
+      document.getElementById("philosophy-label").innerHTML = setLabel(materialism, axisLabels.philosophy);
+      document.getElementById("methodology-label").innerHTML = setLabel(dialectic, axisLabels.methodology);
+      document.getElementById("subject-label").innerHTML = setLabel(class_, axisLabels.subject);
+      document.getElementById("radicalness-label").innerHTML = setLabel(revolution, axisLabels.radicalness);
+      document.getElementById("militancy-label").innerHTML = setLabel(violence, axisLabels.militancy);
+      document.getElementById("focus-label").innerHTML = setLabel(activism, axisLabels.focus);
+      document.getElementById("genders-label").innerHTML = setLabel(abolition, axisLabels.genders);
+      document.getElementById("progress-label").innerHTML = setLabel(technology, axisLabels.progress);
+      document.getElementById("structure-label").innerHTML = setLabel(central, axisLabels.structure);
 
-    const keyValues = keyValueGroups.map((group) => getKeyValue(keyValueCandidates, group));
-    const keyValuesText = keyValues.join(" - ");
-    document.getElementById("key-values-label").textContent = keyValuesText;
+      const keyValues = keyValueGroups.map((group) => getKeyValue(keyValueCandidates, group));
+      const keyValuesText = keyValues.join(" - ");
+      document.getElementById("key-values-label").textContent = keyValuesText;
 
-    var c = document.createElement("canvas");
-    var ctx = c.getContext("2d");
-    c.width = 800;
-    c.height = 1500;
-    ctx.fillStyle = "#EEEEEE";
-    ctx.fillRect(0, 0, 800, 1500);
+      var c = document.createElement("canvas");
+      c.width = 800;
+      c.height = 1500;
+      var ctx = c.getContext("2d");
+      ctx.font = "30px Montserrat";
+      const keyValueLines = wrapKeyValues(ctx, keyValues, 760);
+      const axisStartY = 180 + (keyValueLines.length - 1) * 30;
+      c.height = Math.max(1500, axisStartY + (axes.length - 1) * 105 + 165);
 
-    ctx.fillStyle = "#222222";
-    ctx.font = "700 80px Montserrat";
-    ctx.textAlign = "left";
-    ctx.fillText("LOGO", 20, 90);
-    var keyValuesFontSize = 50;
-    ctx.font = `${keyValuesFontSize}px Montserrat`;
-    while (ctx.measureText(keyValuesText).width > 760 && keyValuesFontSize > 24) {
-      keyValuesFontSize -= 2;
-      ctx.font = `${keyValuesFontSize}px Montserrat`;
-    }
-    ctx.fillText(keyValuesText, 20, 140, 760);
-
-    ctx.font = "300 30px Montserrat";
-    ctx.fillText("AnarchistValues.github.io", 780, 60);
-    ctx.fillText(version, 780, 90);
-
-    ctx.font = "300 24px Montserrat";
-    axes.forEach((axis, index) => {
-      const y = 180 + index * 105;
-      const leftScore = parseFloat(document.getElementById(axis.leftValueId).innerHTML) || 0;
-      const rightScore = parseFloat(document.getElementById(axis.rightValueId).innerHTML) || 0;
+      ctx.fillStyle = "#EEEEEE";
+      ctx.fillRect(0, 0, c.width, c.height);
 
       ctx.fillStyle = "#222222";
-      ctx.fillRect(120, y, 560, 60);
-      ctx.fillStyle = axis.leftColor;
-      ctx.fillRect(120, y + 4, 5.6 * leftScore - 2, 52);
-      ctx.fillStyle = axis.rightColor;
-      ctx.fillRect(682 - 5.6 * rightScore, y + 4, 5.6 * rightScore - 2, 52);
-
-      ctx.fillStyle = "#222222";
-      ctx.textAlign = "center";
-      ctx.fillText(axis.label, 400, y - 10);
+      ctx.font = "700 80px Montserrat";
       ctx.textAlign = "left";
-      if (leftScore > 30) ctx.fillText(leftScore + "%", 130, y + 38);
-      ctx.textAlign = "right";
-      if (rightScore > 30) ctx.fillText(rightScore + "%", 670, y + 38);
+      ctx.fillText("LOGO", 20, 90);
+      ctx.font = "30px Montserrat";
+      keyValueLines.forEach((line, index) => ctx.fillText(line, 20, 140 + index * 30));
 
-      ctx.drawImage(document.getElementById("img-" + axis.leftValueId), 20, y - 20, 100, 100);
-      ctx.drawImage(document.getElementById("img-" + axis.rightValueId), 680, y - 20, 100, 100);
+      ctx.font = "300 30px Montserrat";
+      ctx.fillText("AnarchistValues.github.io", 780, 60);
+      ctx.fillText(version, 780, 90);
+
+      ctx.font = "300 24px Montserrat";
+      axes.forEach((axis, index) => {
+        const y = axisStartY + index * 105;
+        const leftScore = parseFloat(document.getElementById(axis.leftValueId).innerHTML) || 0;
+        const rightScore = parseFloat(document.getElementById(axis.rightValueId).innerHTML) || 0;
+
+        ctx.fillStyle = "#222222";
+        ctx.fillRect(120, y, 560, 60);
+        ctx.fillStyle = axis.leftColor;
+        ctx.fillRect(120, y + 4, 5.6 * leftScore - 2, 52);
+        ctx.fillStyle = axis.rightColor;
+        ctx.fillRect(682 - 5.6 * rightScore, y + 4, 5.6 * rightScore - 2, 52);
+
+        ctx.fillStyle = "#222222";
+        ctx.textAlign = "center";
+        ctx.fillText(axis.label, 400, y - 10);
+        ctx.textAlign = "left";
+        if (leftScore > 30) ctx.fillText(leftScore + "%", 130, y + 38);
+        ctx.textAlign = "right";
+        if (rightScore > 30) ctx.fillText(rightScore + "%", 670, y + 38);
+
+        ctx.drawImage(document.getElementById("img-" + axis.leftValueId), 20, y - 20, 100, 100);
+        ctx.drawImage(document.getElementById("img-" + axis.rightValueId), 680, y - 20, 100, 100);
+      });
+
+      document.getElementById("banner").src = c.toDataURL();
+    })
+    .catch((error) => {
+      console.error("Failed to load result data.", error);
     });
-
-    document.getElementById("banner").src = c.toDataURL();
-  }).catch((error) => {
-    console.error("Failed to load result data.", error);
-  });
 };
