@@ -203,7 +203,7 @@ window.onload = function () {
   const bannerImages = Array.from(document.querySelectorAll(".axis img"));
   Promise.all([
     loadJson("data/axis-labels.json"),
-    loadJson("data/ideologies.json"),
+    loadJson("data/key-values.json"),
     loadJson("data/axes.json"),
     Promise.all(
       bannerImages.map((img) =>

@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Syndicalism",
+    "category": "organisation",
+    "stats": {
+      "unit": 50,
+      "spec": 0,
+      "fede": 75
+    }
+  },
+  {
+    "name": "Platformism",
+    "category": "organisation",
+    "stats": {
+      "unit": 100,
+      "spec": 100,
+      "fede": 100
+    }
+  },
+  {
+    "name": "Synthesis",
+    "category": "organisation",
+    "stats": {
+      "unit": 25,
+      "spec": 75,
+      "fede": 50
+    }
+  },
+  {
+    "name": "Informal",
+    "category": "organisation",
+    "stats": {
+      "unit": 0,
+      "spec": 50,
+      "fede": 0
+    }
+  },
+
+
+  {
+    "name": "Marxism",
+    "category": "theory",
+    "stats": {
+      "phil": 100,
+      "meth": 100,
+      "subj": 100
+    }
+  },
+  {
+    "name": "Critical Theory",
+    "category": "theory",
+    "stats": {
+      "phil": 75,
+      "meth": 75,
+      "subj": 50
+    }
+  },
+  {
+    "name": "Pragmatism",
+    "category": "theory",
+    "stats": {
+      "phil": 50,
+      "meth": 0,
+      "subj": 50
+    }
+  },
+  {
+    "name": "Post-Left",
+    "category": "theory",
+    "stats": {
+      "phil": 50,
+      "meth": 25,
+      "subj": 0
+    }
+  },
+
+
+  {
+    "name": "Grassroots Organizing",
+    "category": "praxis",
+    "stats": {
+      "radi": 75,
+      "mili": 25,
+      "focu": 0
+    }
+  },
+  {
+    "name": "Insurrectional",
+    "category": "praxis",
+    "stats": {
+      "radi": 100,
+      "mili": 100,
+      "focu": 75
+    }
+  },
+  {
+    "name": "Activism",
+    "category": "praxis",
+    "stats": {
+      "radi": 50,
+      "mili": 25,
+      "focu": 100
+    }
+  },
+  {
+    "name": "Reformer",
+    "category": "praxis",
+    "stats": {
+      "radi": 0,
+      "mili": 0,
+      "focu": 75
+    }
+  },
+
+
+  {
+    "name": "FAGSC",
+    "category": "society",
+    "stats": {
+      "gend": 100,
+      "prog": 100,
+      "stru": 100
+    }
+  },
+  {
+    "name": "Eco-Communes",
+    "category": "society",
+    "stats": {
+      "gend": 50,
+      "prog": 25,
+      "stru": 50
+    }
+  },
+  {
+    "name": "Autonomy",
+    "category": "society",
+    "stats": {
+      "gend": 75,
+      "prog": 25,
+      "stru": 0
+    }
+  },
+  {
+    "name": "Conservative",
+    "category": "society",
+    "stats": {
+      "gend": 0,
+      "prog": 0,
+      "stru": 100
+    }
+  }
+]
