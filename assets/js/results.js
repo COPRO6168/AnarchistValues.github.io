@@ -92,11 +92,90 @@ function loadJson(path) {
   });
 }
 
-Promise.all([
-  loadJson("data/axis-labels.json"),
-  loadJson("data/ideologies.json"),
-])
-  .then(([axisLabels, ideologies]) => {
+const keyValueGroups = [
+  { id: "organisation", axes: ["unit", "spec", "fede"] },
+  { id: "theory", axes: ["phil", "meth", "subj"] },
+  { id: "praxis", axes: ["radi", "mili", "focu"] },
+  { id: "society", axes: ["gend", "prog", "stru"] },
+];
+
+const resultScores = {
+  unit: Number(platform),
+  spec: Number(dualism),
+  fede: Number(coordination),
+  phil: Number(materialism),
+  meth: Number(dialectic),
+  subj: Number(class_),
+  radi: Number(revolution),
+  mili: Number(violence),
+  focu: Number(activism),
+  gend: Number(abolition),
+  prog: Number(technology),
+  stru: Number(central),
+};
+
+function getKeyValue(candidates, group) {
+  let bestCandidate = null;
+  let bestDistance = Infinity;
+
+  for (const candidate of candidates) {
+    if (!candidate || candidate.category !== group.id) continue;
+    if (typeof candidate.name !== "string" || !candidate.name.trim() || !candidate.stats) {
+      console.warn(`Skipping invalid key value in category "${group.id}".`, candidate);
+      continue;
+    }
+
+    const differences = group.axes.map((axis) => {
+      const candidateScore = Number(candidate.stats[axis]);
+      const resultScore = resultScores[axis];
+      if (!Number.isFinite(candidateScore) || !Number.isFinite(resultScore)) return null;
+      return Math.pow(candidateScore - resultScore, 2);
+    });
+
+    if (differences.some((difference) => difference === null)) {
+      console.warn(`Skipping key value with invalid axis scores in category "${group.id}".`, candidate);
+      continue;
+    }
+
+    const distance = differences.reduce((sum, difference) => sum + difference, 0);
+    if (distance < bestDistance) {
+      bestCandidate = candidate.name;
+      bestDistance = distance;
+    }
+  }
+
+  return bestCandidate || "Not configured";
+}
+
+function createImage(src, x, y, w, h) {
+  img = new Image();
+  img.src = src;
+  img.onLoad = function () {
+    ctx.drawImage(img, x, y, w, h);
+  };
+}
+
+window.onload = function () {
+  const bannerImages = Array.from(document.querySelectorAll(".axis img"));
+  Promise.all([
+    loadJson("data/axis-labels.json"),
+    loadJson("data/ideologies.json"),
+    loadJson("data/axes.json"),
+    Promise.all(
+      bannerImages.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.onload = resolve;
+              img.onerror = resolve;
+            }),
+      ),
+    ),
+  ]).then(([axisLabels, keyValueCandidates, axes]) => {
+    if (!Array.isArray(keyValueCandidates)) {
+      throw new Error("Key value data must be a JSON array.");
+    }
+
     document.getElementById("unity-label").innerHTML = setLabel(platform, axisLabels.unity);
     document.getElementById("specificity-label").innerHTML = setLabel(dualism, axisLabels.specificity);
     document.getElementById("federalism-label").innerHTML = setLabel(coordination, axisLabels.federalism);
@@ -110,56 +189,10 @@ Promise.all([
     document.getElementById("progress-label").innerHTML = setLabel(technology, axisLabels.progress);
     document.getElementById("structure-label").innerHTML = setLabel(central, axisLabels.structure);
 
-    let ideology = "";
-    let ideologyDistance = Infinity;
-    for (const candidate of ideologies) {
-      let dist = 0;
-      dist += Math.pow(Math.abs(candidate.stats.unit - platform), 2);
-      dist += Math.pow(Math.abs(candidate.stats.spec - dualism), 2);
-      dist += Math.pow(Math.abs(candidate.stats.fede - coordination), 2);
-      dist += Math.pow(Math.abs(candidate.stats.phil - materialism), 2);
-      dist += Math.pow(Math.abs(candidate.stats.meth - dialectic), 2);
-      dist += Math.pow(Math.abs(candidate.stats.subj - class_), 2);
-      dist += Math.pow(Math.abs(candidate.stats.radi - revolution), 2);
-      dist += Math.pow(Math.abs(candidate.stats.mili - violence), 2);
-      dist += Math.pow(Math.abs(candidate.stats.focu - activism), 2);
-      dist += Math.pow(Math.abs(candidate.stats.gend - abolition), 2);
-      dist += Math.pow(Math.abs(candidate.stats.prog - technology), 2);
-      dist += Math.pow(Math.abs(candidate.stats.stru - central), 2);
-      if (dist < ideologyDistance) {
-        ideology = candidate.name;
-        ideologyDistance = dist;
-      }
-    }
-    document.getElementById("ideology-label").innerHTML = ideology;
-  })
-  .catch((error) => {
-    console.error("Failed to load result data.", error);
-  });
+    const keyValues = keyValueGroups.map((group) => getKeyValue(keyValueCandidates, group));
+    const keyValuesText = keyValues.join(" - ");
+    document.getElementById("key-values-label").textContent = keyValuesText;
 
-function createImage(src, x, y, w, h) {
-  img = new Image();
-  img.src = src;
-  img.onLoad = function () {
-    ctx.drawImage(img, x, y, w, h);
-  };
-}
-
-window.onload = function () {
-  const bannerImages = Array.from(document.querySelectorAll(".axis img"));
-  Promise.all([
-    loadJson("data/axes.json"),
-    Promise.all(
-      bannerImages.map((img) =>
-        img.complete
-          ? Promise.resolve()
-          : new Promise((resolve) => {
-              img.onload = resolve;
-              img.onerror = resolve;
-            }),
-      ),
-    ),
-  ]).then(([axes]) => {
     var c = document.createElement("canvas");
     var ctx = c.getContext("2d");
     c.width = 800;
@@ -171,8 +204,13 @@ window.onload = function () {
     ctx.font = "700 80px Montserrat";
     ctx.textAlign = "left";
     ctx.fillText("LOGO", 20, 90);
-    ctx.font = "50px Montserrat";
-    ctx.fillText(ideology, 20, 140);
+    var keyValuesFontSize = 50;
+    ctx.font = `${keyValuesFontSize}px Montserrat`;
+    while (ctx.measureText(keyValuesText).width > 760 && keyValuesFontSize > 24) {
+      keyValuesFontSize -= 2;
+      ctx.font = `${keyValuesFontSize}px Montserrat`;
+    }
+    ctx.fillText(keyValuesText, 20, 140, 760);
 
     ctx.font = "300 30px Montserrat";
     ctx.fillText("AnarchistValues.github.io", 780, 60);
@@ -205,6 +243,6 @@ window.onload = function () {
 
     document.getElementById("banner").src = c.toDataURL();
   }).catch((error) => {
-    console.error("Failed to load axis data.", error);
+    console.error("Failed to load result data.", error);
   });
 };
