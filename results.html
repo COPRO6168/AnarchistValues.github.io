@@ -14,7 +14,10 @@
   <body>
     <h1>AnarchistValues</h1>
     <hr />
-    <h1>Results</h1>
+    <div class="results-heading">
+      <h1>Results</h1>
+      <a class="button" href="#banner">Jump to Banner</a>
+    </div>
     <h2>Unity Axis: <span class="weight-300" id="unity-label"></span></h2>
     <div class="axis">
       <img id="img-platform" src="assets/values/Organisation-Unity-Platform.png" height="128pt" />
@@ -148,7 +151,9 @@
       <img id="img-loose" src="assets/values/Society-Structure-Loose.png" height="128pt" />
     </div>
     <h2>Key Values: <span class="weight-300" id="key-values-label">Loading...</span></h2>
-    <p>One key value is matched independently for each of the four themes: Organisation, Theory, Praxis, and Society.</p>
+    <p>
+      One key value is matched independently for each of the four themes: Organisation, Theory, Praxis, and Society.
+    </p>
     <p>
       You can send these results by copying and pasting the URL at the top of the page or using the image below. Think
       one of your key values was wrong? Want to help improve the matching? Send the results along with your recommended
@@ -157,7 +162,11 @@
     </p>
     <hr />
     <img src="" id="banner" />
-    <button class="button" onclick="location.href = 'index.html'">Back</button>
-    <br />
+    <div class="result-actions">
+      <button class="button" type="button" onclick="location.href = 'index.html'">Back</button>
+      <button class="button" type="button" id="download-button" onclick="downloadResultImage()" disabled>
+        Download
+      </button>
+    </div>
   </body>
 </html>

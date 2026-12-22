@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-var version = "Test Edition #1";
+var version = "Version 0.1";
 
 function getQueryVariable(variable) {
   var query = window.location.search.substring(1);
@@ -191,6 +191,16 @@ function wrapKeyValues(context, values, maxWidth) {
   return lines;
 }
 
+function downloadResultImage() {
+  const banner = document.getElementById("banner");
+  const link = document.createElement("a");
+  link.href = banner.src;
+  link.download = "AnarchistValues-Results.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 function createImage(src, x, y, w, h) {
   img = new Image();
   img.src = src;
@@ -201,10 +211,18 @@ function createImage(src, x, y, w, h) {
 
 window.onload = function () {
   const bannerImages = Array.from(document.querySelectorAll(".axis img"));
+  const logoImage = new Image();
+  const logoLoaded = new Promise((resolve, reject) => {
+    logoImage.onload = resolve;
+    logoImage.onerror = () => reject(new Error("Failed to load result logo."));
+  });
+  logoImage.src = "assets/icon.png";
+
   Promise.all([
     loadJson("data/axis-labels.json"),
     loadJson("data/key-values.json"),
     loadJson("data/axes.json"),
+    logoLoaded,
     Promise.all(
       bannerImages.map((img) =>
         img.complete
@@ -253,11 +271,12 @@ window.onload = function () {
       ctx.fillStyle = "#222222";
       ctx.font = "700 80px Montserrat";
       ctx.textAlign = "left";
-      ctx.fillText("LOGO", 20, 90);
+      ctx.drawImage(logoImage, 20, 20, 80, 80);
       ctx.font = "30px Montserrat";
       keyValueLines.forEach((line, index) => ctx.fillText(line, 20, 140 + index * 30));
 
       ctx.font = "300 30px Montserrat";
+      ctx.textAlign = "right";
       ctx.fillText("AnarchistValues.github.io", 780, 60);
       ctx.fillText(version, 780, 90);
 
@@ -287,6 +306,7 @@ window.onload = function () {
       });
 
       document.getElementById("banner").src = c.toDataURL();
+      document.getElementById("download-button").disabled = false;
     })
     .catch((error) => {
       console.error("Failed to load result data.", error);
