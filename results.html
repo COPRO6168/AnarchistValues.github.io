@@ -8,153 +8,154 @@
     <link rel="icon" type="x-icon" href="assets/icon.png" />
     <link rel="shortcut icon" type="x-icon" href="assets/icon.png" />
     <meta charset="utf-8" />
+    <script defer src="assets/js/i18n.js"></script>
     <script defer src="assets/js/results.js"></script>
   </head>
 
   <body>
-    <h1>AnarchistValues</h1>
+    <h1 data-i18n="title">AnarchistValues</h1>
     <hr />
     <div class="results-heading">
-      <h1>Results</h1>
-      <a class="button" href="#banner">Jump to Banner</a>
+      <h1 data-i18n="results">Results</h1>
+      <a class="button" href="#banner" data-i18n="jumpBanner">Jump to Banner</a>
     </div>
     <h2>Unity Axis: <span class="weight-300" id="unity-label"></span></h2>
     <div class="axis">
-      <img id="img-platform" src="assets/values/Organisation-Unity-Platform.png" height="128pt" />
+      <img id="img-platform" src="assets/values/en_US/Organisation-Unity-Platform.png" height="128pt" />
       <div class="bar platform" id="bar-platform">
         <div class="text-wrapper" id="platform"></div>
       </div>
       <div class="bar synthesis" id="bar-synthesis">
         <div class="text-wrapper" id="synthesis"></div>
       </div>
-      <img id="img-synthesis" src="assets/values/Organisation-Unity-Synthesis.png" height="128pt" />
+      <img id="img-synthesis" src="assets/values/en_US/Organisation-Unity-Synthesis.png" height="128pt" />
     </div>
     <h2>Specificity Axis: <span class="weight-300" id="specificity-label"></span></h2>
     <div class="axis">
-      <img id="img-dualism" src="assets/values/Organisation-Specificity-Dualism.png" height="128pt" />
+      <img id="img-dualism" src="assets/values/en_US/Organisation-Specificity-Dualism.png" height="128pt" />
       <div class="bar dualism" id="bar-dualism">
         <div class="text-wrapper" id="dualism"></div>
       </div>
       <div class="bar unitary" id="bar-unitary">
         <div class="text-wrapper" id="unitary"></div>
       </div>
-      <img id="img-unitary" src="assets/values/Organisation-Specificity-Unitary.png" height="128pt" />
+      <img id="img-unitary" src="assets/values/en_US/Organisation-Specificity-Unitary.png" height="128pt" />
     </div>
     <h2>Federalism Axis: <span class="weight-300" id="federalism-label"></span></h2>
     <div class="axis">
-      <img id="img-coordination" src="assets/values/Organisation-Federalism-Coordination.png" height="128pt" />
+      <img id="img-coordination" src="assets/values/en_US/Organisation-Federalism-Coordination.png" height="128pt" />
       <div class="bar coordination" id="bar-coordination">
         <div class="text-wrapper" id="coordination"></div>
       </div>
       <div class="bar autonomy" id="bar-autonomy">
         <div class="text-wrapper" id="autonomy"></div>
       </div>
-      <img id="img-autonomy" src="assets/values/Organisation-Federalism-Autonomy.png" height="128pt" />
+      <img id="img-autonomy" src="assets/values/en_US/Organisation-Federalism-Autonomy.png" height="128pt" />
     </div>
     <h2>Philosophy Axis: <span class="weight-300" id="philosophy-label"></span></h2>
     <div class="axis">
-      <img id="img-materialism" src="assets/values/Theory-Philosophy-Materialism.png" height="128pt" />
+      <img id="img-materialism" src="assets/values/en_US/Theory-Philosophy-Materialism.png" height="128pt" />
       <div class="bar materialism" id="bar-materialism">
         <div class="text-wrapper" id="materialism"></div>
       </div>
       <div class="bar idealism" id="bar-idealism">
         <div class="text-wrapper" id="idealism"></div>
       </div>
-      <img id="img-idealism" src="assets/values/Theory-Philosophy-Idealism.png" height="128pt" />
+      <img id="img-idealism" src="assets/values/en_US/Theory-Philosophy-Idealism.png" height="128pt" />
     </div>
     <h2>Methodology Axis: <span class="weight-300" id="methodology-label"></span></h2>
     <div class="axis">
-      <img id="img-dialectic" src="assets/values/Theory-Methodology-Dialectic.png" height="128pt" />
+      <img id="img-dialectic" src="assets/values/en_US/Theory-Methodology-Dialectic.png" height="128pt" />
       <div class="bar dialectic" id="bar-dialectic">
         <div class="text-wrapper" id="dialectic"></div>
       </div>
       <div class="bar empirical" id="bar-empirical">
         <div class="text-wrapper" id="empirical"></div>
       </div>
-      <img id="img-empirical" src="assets/values/Theory-Methodology-Empirical.png" height="128pt" />
+      <img id="img-empirical" src="assets/values/en_US/Theory-Methodology-Empirical.png" height="128pt" />
     </div>
     <h2>Subject Axis: <span class="weight-300" id="subject-label"></span></h2>
     <div class="axis">
-      <img id="img-class" src="assets/values/Theory-Subject-Class.png" height="128pt" />
+      <img id="img-class" src="assets/values/en_US/Theory-Subject-Class.png" height="128pt" />
       <div class="bar class" id="bar-class">
         <div class="text-wrapper" id="class"></div>
       </div>
       <div class="bar identity" id="bar-identity">
         <div class="text-wrapper" id="identity"></div>
       </div>
-      <img id="img-identity" src="assets/values/Theory-Subject-Identity.png" height="128pt" />
+      <img id="img-identity" src="assets/values/en_US/Theory-Subject-Identity.png" height="128pt" />
     </div>
     <h2>Radicalness Axis: <span class="weight-300" id="radicalness-label"></span></h2>
     <div class="axis">
-      <img id="img-revolution" src="assets/values/Praxis-Radicalness-Revolution.png" height="128pt" />
+      <img id="img-revolution" src="assets/values/en_US/Praxis-Radicalness-Revolution.png" height="128pt" />
       <div class="bar revolution" id="bar-revolution">
         <div class="text-wrapper" id="revolution"></div>
       </div>
       <div class="bar reform" id="bar-reform">
         <div class="text-wrapper" id="reform"></div>
       </div>
-      <img id="img-reform" src="assets/values/Praxis-Radicalness-Reform.png" height="128pt" />
+      <img id="img-reform" src="assets/values/en_US/Praxis-Radicalness-Reform.png" height="128pt" />
     </div>
     <h2>Militancy Axis: <span class="weight-300" id="militancy-label"></span></h2>
     <div class="axis">
-      <img id="img-violence" src="assets/values/Praxis-Militancy-Violence.png" height="128pt" />
+      <img id="img-violence" src="assets/values/en_US/Praxis-Militancy-Violence.png" height="128pt" />
       <div class="bar violence" id="bar-violence">
         <div class="text-wrapper" id="violence"></div>
       </div>
       <div class="bar peaceful" id="bar-peaceful">
         <div class="text-wrapper" id="peaceful"></div>
       </div>
-      <img id="img-peaceful" src="assets/values/Praxis-Militancy-Peaceful.png" height="128pt" />
+      <img id="img-peaceful" src="assets/values/en_US/Praxis-Militancy-Peaceful.png" height="128pt" />
     </div>
     <h2>Focus Axis: <span class="weight-300" id="focus-label"></span></h2>
     <div class="axis">
-      <img id="img-activism" src="assets/values/Praxis-Focus-Activism.png" height="128pt" />
+      <img id="img-activism" src="assets/values/en_US/Praxis-Focus-Activism.png" height="128pt" />
       <div class="bar activism" id="bar-activism">
         <div class="text-wrapper" id="activism"></div>
       </div>
       <div class="bar organizing" id="bar-organizing">
         <div class="text-wrapper" id="organizing"></div>
       </div>
-      <img id="img-organizing" src="assets/values/Praxis-Focus-Organizing.png" height="128pt" />
+      <img id="img-organizing" src="assets/values/en_US/Praxis-Focus-Organizing.png" height="128pt" />
     </div>
     <h2>Genders Axis: <span class="weight-300" id="genders-label"></span></h2>
     <div class="axis">
-      <img id="img-abolition" src="assets/values/Society-Genders-Abolition.png" height="128pt" />
+      <img id="img-abolition" src="assets/values/en_US/Society-Genders-Abolition.png" height="128pt" />
       <div class="bar abolition" id="bar-abolition">
         <div class="text-wrapper" id="abolition"></div>
       </div>
       <div class="bar equality" id="bar-equality">
         <div class="text-wrapper" id="equality"></div>
       </div>
-      <img id="img-equality" src="assets/values/Society-Genders-Equality.png" height="128pt" />
+      <img id="img-equality" src="assets/values/en_US/Society-Genders-Equality.png" height="128pt" />
     </div>
     <h2>Progress Axis: <span class="weight-300" id="progress-label"></span></h2>
     <div class="axis">
-      <img id="img-technology" src="assets/values/Society-Progress-Technology.png" height="128pt" />
+      <img id="img-technology" src="assets/values/en_US/Society-Progress-Technology.png" height="128pt" />
       <div class="bar technology" id="bar-technology">
         <div class="text-wrapper" id="technology"></div>
       </div>
       <div class="bar nature" id="bar-nature">
         <div class="text-wrapper" id="nature"></div>
       </div>
-      <img id="img-nature" src="assets/values/Society-Progress-Nature.png" height="128pt" />
+      <img id="img-nature" src="assets/values/en_US/Society-Progress-Nature.png" height="128pt" />
     </div>
     <h2>Structure Axis: <span class="weight-300" id="structure-label"></span></h2>
     <div class="axis">
-      <img id="img-central" src="assets/values/Society-Structure-Central.png" height="128pt" />
+      <img id="img-central" src="assets/values/en_US/Society-Structure-Central.png" height="128pt" />
       <div class="bar central" id="bar-central">
         <div class="text-wrapper" id="central"></div>
       </div>
       <div class="bar loose" id="bar-loose">
         <div class="text-wrapper" id="loose"></div>
       </div>
-      <img id="img-loose" src="assets/values/Society-Structure-Loose.png" height="128pt" />
+      <img id="img-loose" src="assets/values/en_US/Society-Structure-Loose.png" height="128pt" />
     </div>
-    <h2>Key Values: <span class="weight-300" id="key-values-label">Loading...</span></h2>
-    <p>
+    <h2><span data-i18n="keyValues">Key Values</span>: <span class="weight-300" id="key-values-label" data-i18n="keyValuesLoading">Loading...</span></h2>
+    <p data-i18n="keyValuesIntro">
       One key value is matched independently for each of the four themes: Organisation, Theory, Praxis, and Society.
     </p>
-    <p>
+    <p data-i18n="resultText">
       You can send these results by copying and pasting the URL at the top of the page or using the image below. Think
       one of your key values was wrong? Want to help improve the matching? Send the results along with your recommended
       change to me over Discord (copro), alternatively via a GitHub issue, or send me any comments, questions, or
@@ -163,9 +164,9 @@
     <hr />
     <img src="" id="banner" />
     <div class="result-actions">
-      <button class="button" type="button" onclick="location.href = 'index.html'">Back</button>
+      <button class="button" type="button" onclick="location.href = 'index.html'" data-i18n="backToStart">Back</button>
       <button class="button" type="button" id="download-button" onclick="downloadResultImage()" disabled>
-        Download
+        <span data-i18n="download">Download</span>
       </button>
     </div>
   </body>

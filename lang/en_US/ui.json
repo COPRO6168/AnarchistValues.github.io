@@ -1,0 +1,62 @@
+{
+  "title": "AnarchistValues",
+  "languageName": "English",
+  "languageSwitch": "Language",
+  "start": "Click here to start!",
+  "whatIs": "What is AnarchistValues?",
+  "whatIsText": "AnarchistValues is, in essence, a political quiz that attempts to assign percentages along 12 axes, with a total of 24 different values. You will be presented with a statement and answer with your opinion on that statement, from Strongly Agree to Strongly Disagree. Each answer slightly affects your scores. At the end of the quiz, your answers will be compared with the maximum possible for each value, giving you a percentage. Answer honestly!",
+  "questionsCount": "There are <span id=\"numOfQuestions\"></span> questions in the test.",
+  "whatValues": "What are the 24 values?",
+  "whatValuesText": "There are four independent themes - Organisation, Theory, Praxis, and Society - and each has three axes with two opposing values:",
+  "closestHeading": "What does \"Key Values\" mean at the bottom of the results?",
+  "closestText": "In addition to matching you to the 12 axes, the quiz attempts to match you to a school of thought. This is a work in progress and is much less accurate than the values and axes, so don't take it too seriously. If you disagree with your assigned school, send me an issue on GitHub with your scores, matched school of thought, and preferred change.",
+  "dislike": "I don't like my scores!",
+  "dislikeText": "¯\\_(ツ)_/¯<br />If you have any suggestions or constructive criticism, feel free to message me on Discord (copro) or open an issue on the GitHub page:",
+  "github": "GitHub Page",
+  "instructionsTitle": "Instructions",
+  "instructionsText": "You will be presented with a series of statements. For each one, click the button with your opinion on it.",
+  "gotIt": "Got it!",
+  "neverMind": "Wait, never mind!",
+  "loading": "Loading...",
+  "questionLabel": "Question",
+  "of": "of",
+  "stronglyAgree": "Strongly Agree",
+  "agree": "Agree",
+  "neutral": "Neutral/Unsure",
+  "disagree": "Disagree",
+  "stronglyDisagree": "Strongly Disagree",
+  "back": "Back",
+  "failedQuestions": "Failed to load questions",
+  "results": "Results",
+  "jumpBanner": "Jump to Banner",
+  "axis": "Axis",
+  "keyValues": "Key Values",
+  "keyValuesLoading": "Loading...",
+  "keyValuesIntro": "One key value is matched independently for each of the four themes: Organisation, Theory, Praxis, and Society.",
+  "resultText": "You can share these results by copying the URL or using the image below. Think one of your key values was wrong? Send the results and your recommended change via Discord (copro), GitHub, or comments.",
+  "backToStart": "Back",
+  "download": "Download",
+  "overviewThemes": ["ORGANISATION", "THEORY", "PRAXIS", "SOCIETY"],
+  "axisColors": ["#aaff00", "#00ff00", "#00ffaa", "#00ffff", "#00aaff", "#0000ff", "#aa00ff", "#ff00ff", "#ff00aa", "#ff0000", "#ffaa00", "#ffff00"],
+  "explanations": {
+    "themes": ["ORGANISATION", "THEORY", "PRAXIS", "SOCIETY"],
+    "axes": [
+      ["UNITY", "SPECIFICITY", "FEDERALISM"],
+      ["PHILOSOPHY", "METHODOLOGY", "SUBJECT"],
+      ["RADICALNESS", "MILITANCY", "FOCUS"],
+      ["GENDERS", "PROGRESS", "STRUCTURE"]
+    ],
+    "leftValues": [
+      ["PLATFORM", "DUALISM", "COORDINATION"],
+      ["MATERIALISM", "DIALECTIC", "CLASS"],
+      ["REVOLUTION", "VIOLENCE", "ACTIVISM"],
+      ["ABOLITION", "TECHNOLOGY", "CENTRAL"]
+    ],
+    "rightValues": [
+      ["SYNTHESIS", "UNITARY", "AUTONOMY"],
+      ["IDEALISM", "EMPIRICAL", "IDENTITY"],
+      ["REFORM", "PEACEFUL", "ORGANIZING"],
+      ["EQUALITY", "NATURE", "LOOSE"]
+    ]
+  }
+}

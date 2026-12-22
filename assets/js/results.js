@@ -219,9 +219,13 @@ window.onload = function () {
   logoImage.src = "assets/icon.png";
 
   Promise.all([
-    loadJson("data/axis-labels.json"),
+    loadJson(`${window.AnarchistI18n.folder()}/axis-labels.json`),
+    loadJson(`${window.AnarchistI18n.folder()}/key-values.json`),
+    window.AnarchistI18n.ready,
     loadJson("data/key-values.json"),
     loadJson("data/axes.json"),
+    loadJson(`${window.AnarchistI18n.folder()}/axes.json`),
+    loadJson("data/axis-labels.json"),
     logoLoaded,
     Promise.all(
       bannerImages.map((img) =>
@@ -234,9 +238,16 @@ window.onload = function () {
       ),
     ),
   ])
-    .then(([axisLabels, keyValueCandidates, axes]) => {
+    .then(([axisLabels, keyValueCandidates, ui, neutralKeyValues, neutralAxes, localizedAxes, axisLabelIds]) => {
       if (!Array.isArray(keyValueCandidates)) {
         throw new Error("Key value data must be a JSON array.");
+      }
+      const axes = neutralAxes.map((axis) => {
+        const localized = localizedAxes.find((candidate) => candidate.id === axis.id);
+        return { ...axis, label: localized ? localized.label : axis.id };
+      });
+      if (!Array.isArray(axisLabelIds) || axisLabelIds.length !== axes.length) {
+        throw new Error("Axis label schema is invalid.");
       }
 
       document.getElementById("unity-label").innerHTML = setLabel(platform, axisLabels.unity);
@@ -252,7 +263,45 @@ window.onload = function () {
       document.getElementById("progress-label").innerHTML = setLabel(technology, axisLabels.progress);
       document.getElementById("structure-label").innerHTML = setLabel(central, axisLabels.structure);
 
-      const keyValues = keyValueGroups.map((group) => getKeyValue(keyValueCandidates, group));
+      const labelIds = {
+        platform: "unity-label",
+        dualism: "specificity-label",
+        coordination: "federalism-label",
+        materialism: "philosophy-label",
+        dialectic: "methodology-label",
+        class: "subject-label",
+        revolution: "radicalness-label",
+        violence: "militancy-label",
+        activism: "focus-label",
+        abolition: "genders-label",
+        technology: "progress-label",
+        central: "structure-label",
+      };
+      axes.forEach((axis) => {
+        const axisElement = document.getElementById("bar-" + axis.leftValueId).closest(".axis");
+        const heading = axisElement.previousElementSibling;
+        const labelId = labelIds[axis.leftValueId];
+        const labelElement = document.getElementById(labelId);
+        if (heading && labelElement) {
+          const axisSuffix = ui && ui.axis ? ui.axis : "Axis";
+          heading.innerHTML =
+            `${axis.label} ${axisSuffix}: ` +
+            `<span class="weight-300" id="${labelId}">${labelElement.innerHTML}</span>`;
+        }
+      });
+
+      const categoryCounts = {};
+      const keyValueCandidatesWithStats = keyValueCandidates.map((candidate) => {
+        categoryCounts[candidate.category] = categoryCounts[candidate.category] || 0;
+        const neutralCandidates = neutralKeyValues.filter(
+          (neutral) => neutral.category === candidate.category,
+        );
+        const neutralCandidate = neutralCandidates[categoryCounts[candidate.category]];
+        categoryCounts[candidate.category]++;
+        return neutralCandidate ? { ...candidate, stats: neutralCandidate.stats } : candidate;
+      });
+
+      const keyValues = keyValueGroups.map((group) => getKeyValue(keyValueCandidatesWithStats, group));
       const keyValuesText = keyValues.join(" - ");
       document.getElementById("key-values-label").textContent = keyValuesText;
 

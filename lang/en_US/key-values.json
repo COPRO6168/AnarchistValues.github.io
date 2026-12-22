@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Syndicalism",
+    "category": "organisation"
+  },
+  {
+    "name": "Platformism",
+    "category": "organisation"
+  },
+  {
+    "name": "Synthesis",
+    "category": "organisation"
+  },
+  {
+    "name": "Informal",
+    "category": "organisation"
+  },
+  {
+    "name": "Marxism",
+    "category": "theory"
+  },
+  {
+    "name": "Critical Theory",
+    "category": "theory"
+  },
+  {
+    "name": "Pragmatism",
+    "category": "theory"
+  },
+  {
+    "name": "Post-Left",
+    "category": "theory"
+  },
+  {
+    "name": "Grassroots Organizing",
+    "category": "praxis"
+  },
+  {
+    "name": "Insurrectional",
+    "category": "praxis"
+  },
+  {
+    "name": "Activism",
+    "category": "praxis"
+  },
+  {
+    "name": "Reformer",
+    "category": "praxis"
+  },
+  {
+    "name": "FAGSC (Fully Automated Gay Space Communism)",
+    "category": "society"
+  },
+  {
+    "name": "Eco-Communes",
+    "category": "society"
+  },
+  {
+    "name": "Autonomy",
+    "category": "society"
+  },
+  {
+    "name": "Conservative",
+    "category": "society"
+  }
+]

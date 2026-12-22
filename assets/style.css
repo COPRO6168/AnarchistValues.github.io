@@ -101,6 +101,26 @@ li {
 a {
     font-family: inherit;
 }
+.language-switcher {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: -1em 0 1em;
+}
+.language-switcher button,
+.language-prompt-actions button {
+    border: 2px solid #2196f3;
+    border-radius: 8pt;
+    background: transparent;
+    color: #333;
+    padding: 6pt 12pt;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+}
+.language-switcher button.active {
+    background: #2196f3;
+    color: white;
+}
 div.center {
     background-color: #eeeeee;
     font-family: 'Montserrat', sans-serif;

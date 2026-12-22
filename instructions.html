@@ -8,18 +8,19 @@
     <link rel="icon" type="x-icon" href="assets/icon.png" />
     <link rel="shortcut icon" type="x-icon" href="assets/icon.png" />
     <meta charset="utf-8" />
+    <script defer src="assets/js/i18n.js"></script>
   </head>
 
   <body>
-    <h1>AnarchistValues Quiz</h1>
+    <h1 data-i18n="title">AnarchistValues Quiz</h1>
     <hr />
-    <h2 style="text-align: center">Instructions</h2>
-    <p class="question">
+    <h2 style="text-align: center" data-i18n="instructionsTitle">Instructions</h2>
+    <p class="question" data-i18n="instructionsText">
       You will be presented with a series of statements. For each one, click the button with your opinion on it.
     </p>
-    <button class="button" onclick="location.href = 'quiz.html'">Got it!</button>
+    <button class="button" onclick="location.href = 'quiz.html'" data-i18n="gotIt">Got it!</button>
     <br />
-    <button class="button disagree" onclick="location.href = 'index.html'">Wait, nevermind!</button>
+    <button class="button disagree" onclick="location.href = 'index.html'" data-i18n="neverMind">Wait, nevermind!</button>
     <br />
   </body>
 </html>

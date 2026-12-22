@@ -1,11 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-fetch("data/questions.json")
-  .then((response) => {
+Promise.all([
+  fetch("data/questions.json").then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
-  })
-  .then((questions) => {
+  }),
+  fetch(`${window.AnarchistI18n.folder()}/questions.json`).then((response) => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }),
+])
+  .then(([neutralQuestions, translations]) => {
+    const translationById = new Map(translations.map((item) => [item.id, item.question]));
+    const questions = neutralQuestions.map((item) => ({
+      id: item.id,
+      question: translationById.get(item.id) || item.id,
+      effect: item.effect,
+    }));
     let maxUnit = 0;
     let maxSpec = 0;
     let maxFede = 0;
@@ -49,8 +60,17 @@ fetch("data/questions.json")
 
     function initQuestion() {
       document.getElementById("question-text").innerHTML = questions[questionNumber].question;
+      const ui = window.AnarchistI18n.ui;
+      const prefix = ui ? `${ui.questionLabel} ` : "Question ";
+      const between = ui ? ` ${ui.of} ` : " of ";
       document.getElementById("question-number").innerHTML =
-        "Question " + (questionNumber + 1) + " of " + questions.length;
+        prefix + (questionNumber + 1) + between + questions.length;
+      if (window.AnarchistI18n.ready) {
+        window.AnarchistI18n.ready.then((readyUi) => {
+          document.getElementById("question-number").innerHTML =
+            `${readyUi.questionLabel} ${questionNumber + 1} ${readyUi.of} ${questions.length}`;
+        });
+      }
       if (questionNumber == 0) {
         document.getElementById("back_button").style.display = "none";
         document.getElementById("back_button_off").style.display = "block";
@@ -113,5 +133,6 @@ fetch("data/questions.json")
   })
   .catch((error) => {
     console.error("Failed to load questions.", error);
-    document.getElementById("question-number").innerHTML = "Failed to load questions";
+    const ui = window.AnarchistI18n.ui;
+    document.getElementById("question-number").innerHTML = ui ? ui.failedQuestions : "Failed to load questions";
   });

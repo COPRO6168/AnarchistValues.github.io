@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Syndikalismus",
+    "category": "organisation"
+  },
+  {
+    "name": "Plattformismus",
+    "category": "organisation"
+  },
+  {
+    "name": "Synthese",
+    "category": "organisation"
+  },
+  {
+    "name": "Informell",
+    "category": "organisation"
+  },
+  {
+    "name": "Marxismus",
+    "category": "theory"
+  },
+  {
+    "name": "Kritische Theorie",
+    "category": "theory"
+  },
+  {
+    "name": "Pragmatismus",
+    "category": "theory"
+  },
+  {
+    "name": "Post-Links",
+    "category": "theory"
+  },
+  {
+    "name": "Basisarbeit",
+    "category": "praxis"
+  },
+  {
+    "name": "Aufständisch",
+    "category": "praxis"
+  },
+  {
+    "name": "Aktivismus",
+    "category": "praxis"
+  },
+  {
+    "name": "Reformer",
+    "category": "praxis"
+  },
+  {
+    "name": "FAGSC (Fully Automatic Gay Space Communism)",
+    "category": "society"
+  },
+  {
+    "name": "Öko-Kommunen",
+    "category": "society"
+  },
+  {
+    "name": "Autonomie",
+    "category": "society"
+  },
+  {
+    "name": "Konservativ",
+    "category": "society"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "unity",
+    "label": "Einheit"
+  },
+  {
+    "id": "specificity",
+    "label": "Spezifizität"
+  },
+  {
+    "id": "federalism",
+    "label": "Föderalismus"
+  },
+  {
+    "id": "philosophy",
+    "label": "Philosophie"
+  },
+  {
+    "id": "methodology",
+    "label": "Methodik"
+  },
+  {
+    "id": "subject",
+    "label": "Subjekt"
+  },
+  {
+    "id": "radicalness",
+    "label": "Radikalität"
+  },
+  {
+    "id": "militancy",
+    "label": "Militanz"
+  },
+  {
+    "id": "focus",
+    "label": "Fokus"
+  },
+  {
+    "id": "genders",
+    "label": "Geschlechter"
+  },
+  {
+    "id": "progress",
+    "label": "Fortschritt"
+  },
+  {
+    "id": "structure",
+    "label": "Struktur"
+  }
+]

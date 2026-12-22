@@ -1,83 +1,83 @@
 [
   {
-    "label": "Unity",
+    "id": "unity",
     "leftValueId": "platform",
     "rightValueId": "synthesis",
     "leftColor": "#CCFFAA",
     "rightColor": "#558800"
   },
   {
-    "label": "Specificity",
+    "id": "specificity",
     "leftValueId": "dualism",
     "rightValueId": "unitary",
     "leftColor": "#AAFFAA",
     "rightColor": "#008800"
   },
   {
-    "label": "Federalism",
+    "id": "federalism",
     "leftValueId": "coordination",
     "rightValueId": "autonomy",
     "leftColor": "#AAFFCC",
     "rightColor": "#008855"
   },
   {
-    "label": "Philosophy",
+    "id": "philosophy",
     "leftValueId": "materialism",
     "rightValueId": "idealism",
     "leftColor": "#AAFFFF",
     "rightColor": "#008888"
   },
   {
-    "label": "Methodology",
+    "id": "methodology",
     "leftValueId": "dialectic",
     "rightValueId": "empirical",
     "leftColor": "#AACCFF",
     "rightColor": "#005588"
   },
   {
-    "label": "Subject",
+    "id": "subject",
     "leftValueId": "class",
     "rightValueId": "identity",
     "leftColor": "#AAAAFF",
     "rightColor": "#000088"
   },
   {
-    "label": "Radicalness",
+    "id": "radicalness",
     "leftValueId": "revolution",
     "rightValueId": "reform",
     "leftColor": "#CCAAFF",
     "rightColor": "#550088"
   },
   {
-    "label": "Militancy",
+    "id": "militancy",
     "leftValueId": "violence",
     "rightValueId": "peaceful",
     "leftColor": "#FFAAFF",
     "rightColor": "#880088"
   },
   {
-    "label": "Focus",
+    "id": "focus",
     "leftValueId": "activism",
     "rightValueId": "organizing",
     "leftColor": "#FFAACC",
     "rightColor": "#880055"
   },
   {
-    "label": "Genders",
+    "id": "genders",
     "leftValueId": "abolition",
     "rightValueId": "equality",
     "leftColor": "#FFAAAA",
     "rightColor": "#880000"
   },
   {
-    "label": "Progress",
+    "id": "progress",
     "leftValueId": "technology",
     "rightValueId": "nature",
     "leftColor": "#FFCCAA",
     "rightColor": "#885500"
   },
   {
-    "label": "Structure",
+    "id": "structure",
     "leftValueId": "central",
     "rightValueId": "loose",
     "leftColor": "#FFFFAA",

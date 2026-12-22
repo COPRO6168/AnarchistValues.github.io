@@ -8,26 +8,27 @@
     <link rel="icon" type="x-icon" href="assets/icon.png" />
     <link rel="shortcut icon" type="x-icon" href="assets/icon.png" />
     <meta charset="utf-8" />
+    <script defer src="assets/js/i18n.js"></script>
     <script defer src="assets/js/quiz.js"></script>
   </head>
 
   <body>
-    <h1>AnarchistValues</h1>
+    <h1 data-i18n="title">AnarchistValues</h1>
     <hr />
     <h2 style="text-align: center" id="question-number">Loading...</h2>
     <p class="question" id="question-text"></p>
-    <button class="button stronglyAgree" onclick="next_question(1.0)">Strongly Agree</button>
+    <button class="button stronglyAgree" onclick="next_question(1.0)" data-i18n="stronglyAgree">Strongly Agree</button>
     <br />
-    <button class="button agree" onclick="next_question(0.5)">Agree</button>
+    <button class="button agree" onclick="next_question(0.5)" data-i18n="agree">Agree</button>
     <br />
-    <button class="button neutral" onclick="next_question(0.0)">Neutral/Unsure</button>
+    <button class="button neutral" onclick="next_question(0.0)" data-i18n="neutral">Neutral/Unsure</button>
     <br />
-    <button class="button disagree" onclick="next_question(-0.5)">Disagree</button>
+    <button class="button disagree" onclick="next_question(-0.5)" data-i18n="disagree">Disagree</button>
     <br />
-    <button class="button stronglyDisagree" onclick="next_question(-1.0)">Strongly Disagree</button>
+    <button class="button stronglyDisagree" onclick="next_question(-1.0)" data-i18n="stronglyDisagree">Strongly Disagree</button>
     <br />
-    <button class="small_button" onclick="prev_question()" id="back_button">Back</button>
-    <button class="small_button_off" id="back_button_off">Back</button><br />
+    <button class="small_button" onclick="prev_question()" id="back_button" data-i18n="back">Back</button>
+    <button class="small_button_off" id="back_button_off" data-i18n="back">Back</button><br />
 
   </body>
 </html>

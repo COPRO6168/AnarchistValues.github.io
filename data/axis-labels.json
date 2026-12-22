@@ -1,110 +1,14 @@
-{
-  "unity": {
-    "veryHigh": "Platformist",
-    "moderatelyHigh": "Programmatic",
-    "slightlyHigh": "Cohesive",
-    "balanced": "Balanced",
-    "slightlyLow": "Pluralist",
-    "moderatelyLow": "Cross-Tendency",
-    "veryLow": "Synthesis"
-  },
-  "specificity": {
-    "veryHigh": "Dualist",
-    "moderatelyHigh": "Especifist",
-    "slightlyHigh": "Distinct",
-    "balanced": "Balanced",
-    "slightlyLow": "Open",
-    "moderatelyLow": "Broad-Based",
-    "veryLow": "Unitary"
-  },
-  "federalism": {
-    "veryHigh": "Coordinated",
-    "moderatelyHigh": "Federalist",
-    "slightlyHigh": "Networked",
-    "balanced": "Balanced",
-    "slightlyLow": "Decentralized",
-    "moderatelyLow": "Independent",
-    "veryLow": "Autonomous"
-  },
-  "philosophy": {
-    "veryHigh": "Materialist",
-    "moderatelyHigh": "Structuralist",
-    "slightlyHigh": "Realist",
-    "balanced": "Balanced",
-    "slightlyLow": "Consciousness-Oriented",
-    "moderatelyLow": "Idea-Driven",
-    "veryLow": "Idealist"
-  },
-  "methodology": {
-    "veryHigh": "Dialectic",
-    "moderatelyHigh": "Systems-Analytical",
-    "slightlyHigh": "Contradiction-Focused",
-    "balanced": "Balanced",
-    "slightlyLow": "Pragmatic",
-    "moderatelyLow": "Evidence-Based",
-    "veryLow": "Empirical"
-  },
-  "subject": {
-    "veryHigh": "Class-Based",
-    "moderatelyHigh": "Economic",
-    "slightlyHigh": "Socio-Structural",
-    "balanced": "Balanced",
-    "slightlyLow": "Intersectional",
-    "moderatelyLow": "Individualist",
-    "veryLow": "Identity-Based"
-  },
-  "radicalness": {
-    "veryHigh": "Revolutionary",
-    "moderatelyHigh": "Insurgent",
-    "slightlyHigh": "System-Critical",
-    "balanced": "Balanced",
-    "slightlyLow": "Transformative",
-    "moderatelyLow": "Progressive",
-    "veryLow": "Reformist"
-  },
-  "militancy": {
-    "veryHigh": "Insurrectionary",
-    "moderatelyHigh": "Combative",
-    "slightlyHigh": "Confrontational",
-    "balanced": "Balanced",
-    "slightlyLow": "Civic",
-    "moderatelyLow": "Nonviolent",
-    "veryLow": "Pacifist"
-  },
-  "focus": {
-    "veryHigh": "Actionist",
-    "moderatelyHigh": "Campaign-Driven",
-    "slightlyHigh": "Mobilizing",
-    "balanced": "Balanced",
-    "slightlyLow": "Everyday-Oriented",
-    "moderatelyLow": "Organizer",
-    "veryLow": "Grassroots"
-  },
-  "genders": {
-    "veryHigh": "Abolitionist",
-    "moderatelyHigh": "Deconstructive",
-    "slightlyHigh": "Role-Critical",
-    "balanced": "Balanced",
-    "slightlyLow": "Emancipatory",
-    "moderatelyLow": "Parity-Focused",
-    "veryLow": "Egalitarian"
-  },
-  "progress": {
-    "veryHigh": "Accelerationist",
-    "moderatelyHigh": "Futuristic",
-    "slightlyHigh": "Innovative",
-    "balanced": "Balanced",
-    "slightlyLow": "Sustainable",
-    "moderatelyLow": "Ecological",
-    "veryLow": "Primitivist"
-  },
-  "structure": {
-    "veryHigh": "Centralist",
-    "moderatelyHigh": "Planned",
-    "slightlyHigh": "Ordered",
-    "balanced": "Balanced",
-    "slightlyLow": "Local",
-    "moderatelyLow": "Informal",
-    "veryLow": "Loose"
-  }
-}
+[
+  "unity",
+  "specificity",
+  "federalism",
+  "philosophy",
+  "methodology",
+  "subject",
+  "radicalness",
+  "militancy",
+  "focus",
+  "genders",
+  "progress",
+  "structure"
+]

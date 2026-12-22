@@ -1,0 +1,47 @@
+{
+  "themes": {},
+  "axes": {
+    "unity": {
+      "theme": "organisation",
+      "bullets": [
+        "Personen mit höheren Werten in \"Plattform\" identifizieren sich mehr mit zentralen Prinzipien des Plattformismus und fordern eher eine starke einheitliche Linie sowie klare strukturelle Abläufe für anarchistische Organisationen.",
+        "Personen mit höheren Werten in \"Synthese\" glauben, dass anarchistische Organisationen vielfältiger sein und mehrere Strömungen vereinen sollen. Sie sind zudem tendenziell gegen eine stark vereinheitlichte Linie."
+      ]
+    },
+    "specificity": {
+      "theme": "organisation",
+      "bullets": [
+        "Personen mit höheren Werten in \"Dualismus\" sind eher für eine organisatorische Trennung der Massenebene und der Revolutionären und glauben, dass es eine eigenständige spezifisch anarchistische Organisation braucht.",
+        "Personen mit höheren Werten in \"Unitär\" lehnen eine separate Organisation ab und sind eher dafür, Revolutionäre und Massen in einer gemeinsamen Massenorganisation zu vereinen. Das sind typischweise Gewerkschaften."
+      ]
+    },
+    "federalism": {
+      "theme": "organisation",
+      "bullets": [
+        "Personen mit höheren Werten in \"Koordination\" sind der Ansicht, dass gesellschaftliche Veränderungen effektiv nur durch größere organisatorische Zusammenhänge möglich sind, die eng miteinander zusammenarbeiten.",
+        "Personen mit höheren Werten in \"Autonomie\" sind gegen zu enge und stringente Organisationsstrukturen und sehen ein größeres Potenzial in kleineren Aktionsgruppen, deren Eigenständigkeit sie bewahren wollen."
+      ]
+    },
+    "radicalness": {
+      "theme": "praxis",
+      "bullets": [
+        "Personen mit höheren Werten in \"Revolution\" sind zumeist gegen parlamentarische Beteiligung und stehen dem schrittweisen, durch Reformen begleiteten Transformationsweg kritisch gegenüber.",
+        "Personen mit höheren Werten in \"Reform\" tendieren dazu, Parlamente, Wahlen und Reformen als Mittel zum Zweck zu nutzen, um Stück für Stück die gewünschte Gesellschaftsvision zu erreichen."
+      ]
+    },
+    "militancy": {
+      "theme": "praxis",
+      "bullets": [
+        "Personen mit höheren Werten in \"Gewalt\" sind revolutionärer Gewalt weniger abgeneigt und sprechen sich oft für direkte bewaffnete Aufstände als Mittel zur Befreiung gegen staatliche Repressionsbehörden aus.",
+        "Personen mit höheren Werten in \"Friedlich\" sind Gewalt kritischer gegenüber eingestellt und sehen in ihr die Gefahr, dass repressive Dynamiken sich verstetigen und Formen der Herrschaft reproduzieren."
+      ]
+    },
+    "focus": {
+      "theme": "praxis",
+      "bullets": [
+        "Personen mit höheren Werten in \"Aktivismus\" fokussieren sich mehr darauf, Massenbewegungen aufzubauen und zu fördern und eine stabile Kraft in ihnen zu werden.",
+        "Personen mit höheren Werten in \"Basisarbeit\" legen den Fokus auf den Aufbau möglichst dauerhafter und stabiler Graswurzelorganisationen, die im alltäglichen Leben agieren."
+      ]
+    }
+  }
+}

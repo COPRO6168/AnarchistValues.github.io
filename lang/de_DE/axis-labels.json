@@ -1,0 +1,110 @@
+{
+  "unity": {
+    "veryHigh": "Plattformistisch",
+    "moderatelyHigh": "Programmatisch",
+    "slightlyHigh": "Geschlossen",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Pluralistisch",
+    "moderatelyLow": "Strömungsübergreifend",
+    "veryLow": "Synthetisch"
+  },
+  "specificity": {
+    "veryHigh": "Dualistisch",
+    "moderatelyHigh": "Spezifisch",
+    "slightlyHigh": "Abgegrenzt",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Offen",
+    "moderatelyLow": "Breitenorientiert",
+    "veryLow": "Unitär"
+  },
+  "federalism": {
+    "veryHigh": "Koordiniert",
+    "moderatelyHigh": "Föderalistisch",
+    "slightlyHigh": "Vernetzt",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Dezentral",
+    "moderatelyLow": "Eigenständig",
+    "veryLow": "Autonom"
+  },
+  "philosophy": {
+    "veryHigh": "Materialistisch",
+    "moderatelyHigh": "Strukturorientiert",
+    "slightlyHigh": "Realistisch",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Bewusstseinsorientiert",
+    "moderatelyLow": "Ideenorientiert",
+    "veryLow": "Idealistisch"
+  },
+  "methodology": {
+    "veryHigh": "Dialektisch",
+    "moderatelyHigh": "Systemanalytisch",
+    "slightlyHigh": "Widerspruchsorientiert",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Pragmatisch",
+    "moderatelyLow": "Faktenbasiert",
+    "veryLow": "Empirisch"
+  },
+  "subject": {
+    "veryHigh": "Klassenkämpferisch",
+    "moderatelyHigh": "Ökonomisch",
+    "slightlyHigh": "Soziostrukturell",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Intersektional",
+    "moderatelyLow": "Individualistisch",
+    "veryLow": "Identitär"
+  },
+  "radicalness": {
+    "veryHigh": "Revolutionär",
+    "moderatelyHigh": "Radikal",
+    "slightlyHigh": "Systemkritisch",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Transformativ",
+    "moderatelyLow": "Fortschrittlich",
+    "veryLow": "Reformistisch"
+  },
+  "militancy": {
+    "veryHigh": "Aufständisch",
+    "moderatelyHigh": "Gewaltbereit",
+    "slightlyHigh": "Konfrontativ",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Zivil",
+    "moderatelyLow": "Gewaltfrei",
+    "veryLow": "Pazifistisch"
+  },
+  "focus": {
+    "veryHigh": "Aktionistisch",
+    "moderatelyHigh": "Kampagnenorientiert",
+    "slightlyHigh": "Mobilisierend",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Alltagsnah",
+    "moderatelyLow": "Organisierend",
+    "veryLow": "Basisorientiert"
+  },
+  "genders": {
+    "veryHigh": "Abolitionistisch",
+    "moderatelyHigh": "Dekonstruktiv",
+    "slightlyHigh": "Rollenkritisch",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Emanzipatorisch",
+    "moderatelyLow": "Paritätisch",
+    "veryLow": "Gleichstellungsorientiert"
+  },
+  "progress": {
+    "veryHigh": "Akzelerationistisch",
+    "moderatelyHigh": "Futuristisch",
+    "slightlyHigh": "Innovativ",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Nachhaltig",
+    "moderatelyLow": "Ökologisch",
+    "veryLow": "Primitivistisch"
+  },
+  "structure": {
+    "veryHigh": "Zentralistisch",
+    "moderatelyHigh": "Planerisch",
+    "slightlyHigh": "Geordnet",
+    "balanced": "Ausgewogen",
+    "slightlyLow": "Lokal",
+    "moderatelyLow": "Informell",
+    "veryLow": "Lose"
+  }
+}
