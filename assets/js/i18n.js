@@ -7,6 +7,11 @@
   const saved = localStorage.getItem("anarchistValuesLanguage");
   const browser = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
   const language = supported.includes(requested) ? requested : supported.includes(saved) ? saved : browser;
+  const savedTheme = localStorage.getItem("anarchistValuesTheme");
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
 
   window.AnarchistI18n = {
     lang: language,
@@ -43,6 +48,26 @@
       button.addEventListener("click", () => setLanguage(code));
       switcher.appendChild(button);
     });
+
+    const themeToggle = document.createElement("label");
+    themeToggle.className = "theme-toggle";
+    themeToggle.title = ui.themeToggle;
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.setAttribute("aria-label", ui.themeToggle);
+    input.checked =
+      savedTheme === "dark" ||
+      (savedTheme !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    input.addEventListener("change", () => {
+      const theme = input.checked ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("anarchistValuesTheme", theme);
+    });
+    const slider = document.createElement("span");
+    slider.className = "theme-slider";
+    slider.setAttribute("aria-hidden", "true");
+    themeToggle.append(input, slider);
+    switcher.appendChild(themeToggle);
   }
 
   function applyUiTranslations(ui) {

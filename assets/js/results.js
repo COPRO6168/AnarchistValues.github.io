@@ -309,15 +309,23 @@ window.onload = function () {
       c.width = 800;
       c.height = 1500;
       var ctx = c.getContext("2d");
+      const prefersDark =
+        !document.documentElement.dataset.theme &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const darkMode = document.documentElement.dataset.theme === "dark" || prefersDark;
+      const canvasBackground = darkMode ? "#222222" : "#EEEEEE";
+      const canvasText = darkMode ? "#EEEEEE" : "#222222";
+      const canvasTrack = darkMode ? "#111111" : "#222222";
       ctx.font = "30px Montserrat";
       const keyValueLines = wrapKeyValues(ctx, keyValues, 760);
       const axisStartY = 180 + (keyValueLines.length - 1) * 30;
       c.height = Math.max(1500, axisStartY + (axes.length - 1) * 105 + 165);
 
-      ctx.fillStyle = "#EEEEEE";
+      ctx.fillStyle = canvasBackground;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      ctx.fillStyle = "#222222";
+      ctx.fillStyle = canvasText;
       ctx.font = "700 80px Montserrat";
       ctx.textAlign = "left";
       ctx.drawImage(logoImage, 20, 20, 80, 80);
@@ -335,14 +343,14 @@ window.onload = function () {
         const leftScore = parseFloat(document.getElementById(axis.leftValueId).innerHTML) || 0;
         const rightScore = parseFloat(document.getElementById(axis.rightValueId).innerHTML) || 0;
 
-        ctx.fillStyle = "#222222";
+        ctx.fillStyle = canvasTrack;
         ctx.fillRect(120, y, 560, 60);
         ctx.fillStyle = axis.leftColor;
         ctx.fillRect(120, y + 4, 5.6 * leftScore - 2, 52);
         ctx.fillStyle = axis.rightColor;
         ctx.fillRect(682 - 5.6 * rightScore, y + 4, 5.6 * rightScore - 2, 52);
 
-        ctx.fillStyle = "#222222";
+        ctx.fillStyle = canvasText;
         ctx.textAlign = "center";
         ctx.fillText(axis.label, 400, y - 10);
         ctx.textAlign = "left";

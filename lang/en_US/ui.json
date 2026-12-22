@@ -2,6 +2,7 @@
   "title": "AnarchistValues",
   "languageName": "English",
   "languageSwitch": "Language",
+  "themeToggle": "Toggle dark mode",
   "start": "Click here to start!",
   "whatIs": "What is AnarchistValues?",
   "whatIsText": "AnarchistValues is, in essence, a political quiz that attempts to assign percentages along 12 axes, with a total of 24 different values. You will be presented with a statement and answer with your opinion on that statement, from Strongly Agree to Strongly Disagree. Each answer slightly affects your scores. At the end of the quiz, your answers will be compared with the maximum possible for each value, giving you a percentage. Answer honestly!",
