@@ -10,7 +10,7 @@
   "whatValues": "What are the 24 values?",
   "whatValuesText": "There are four independent themes - Organisation, Theory, Praxis, and Society - and each has three axes with two opposing values:",
   "closestHeading": "What does \"Key Values\" mean at the bottom of the results?",
-  "closestText": "In addition to matching you to the 12 axes, the quiz attempts to match you to a school of thought. This is a work in progress and is much less accurate than the values and axes, so don't take it too seriously. If you disagree with your assigned school, send me an issue on GitHub with your scores, matched school of thought, and preferred change.",
+  "closestText": "In addition to matching you to the 12 axes, the quiz attempts to match you to a key value for each theme. These are major categories to determine the direction you are coming from. If you disagree with your assigned school, send me an issue on GitHub with your scores, matched school of thought, and preferred change.",
   "dislike": "I don't like my scores!",
   "dislikeText": "¯\\_(ツ)_/¯<br />If you have any suggestions or constructive criticism, feel free to message me on Discord (copro) or open an issue on the GitHub page:",
   "github": "GitHub Page",
