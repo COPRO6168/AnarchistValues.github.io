@@ -702,13 +702,3 @@ div.center {
     transition-duration: 0.01ms !important;
   }
 }
-
-:root[data-theme="dark"] .github-corner object {
-  mix-blend-mode: multiply;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .github-corner object {
-    mix-blend-mode: multiply;
-  }
-}
